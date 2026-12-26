@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velora — natural voice studio</title>
+<meta name="description" content="Turn scripts into natural speech on your device with a free open voice model. No account, no per-character bill.">
+<meta name="theme-color" content="#17102a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+    <span class="brand-text">Velora<small>natural voice studio</small></span>
+  </div>
+  <span class="model-pill" id="modelPill">Checking model…</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Type it. Hear it spoken <em>naturally</em>.</h1>
+    <p>Velora runs a free open voice model (Kokoro-82M) entirely on your device.
+       No account, no per-character bill, your script never leaves this browser.</p>
+  </section>
+
+  <section class="card model-card" id="modelCard">
+    <div class="model-copy">
+      <h2 id="modelTitle">Natural voice model</h2>
+      <p id="modelText">One download, about 86–92 MB, then it is cached on this device
+        and works offline. Nothing downloads until you tap.</p>
+      <div class="progress" id="modelProgress" hidden><div class="progress-bar" id="modelProgressBar"></div></div>
+      <p class="model-status" id="modelStatus" role="status"></p>
+    </div>
+    <div class="model-actions">
+      <button class="btn primary" id="downloadBtn">Download voice model</button>
+      <button class="btn ghost" id="cancelDownloadBtn" hidden>Cancel</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Script</h2>
+      <span class="counts" id="counts">0 characters · 0 words · ~0:00</span>
+    </div>
+    <div class="samples" id="samples" aria-label="Sample scripts"></div>
+    <textarea id="script" rows="7" maxlength="20000"
+      placeholder="Paste or type your script here. Paragraph breaks become natural pauses."></textarea>
+    <div class="script-actions">
+      <button class="btn ghost" id="clearBtn">Clear</button>
+      <label class="btn ghost file-btn">Import .txt
+        <input type="file" id="importFile" accept=".txt,text/plain" hidden>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Voice</h2><span class="hint">Synthetic voices from the Kokoro pack</span></div>
+    <div class="voice-grid" id="voiceGrid" role="radiogroup" aria-label="Voice"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Style</h2><span class="hint">Speed, pitch and pauses, preset for the job</span></div>
+    <div class="style-grid" id="styleGrid" role="radiogroup" aria-label="Style"></div>
+    <div class="sliders">
+      <label>Speed <span id="speedVal"></span>
+        <input type="range" id="speedRange" min="0.7" max="1.4" step="0.01">
+      </label>
+      <label>Pitch <span id="pitchVal"></span>
+        <input type="range" id="pitchRange" min="-6" max="6" step="1">
+      </label>
+      <label>Pause between parts <span id="pauseVal"></span>
+        <input type="range" id="pauseRange" min="0" max="1200" step="20">
+      </label>
+    </div>
+    <p class="hint">Pitch shifts by resampling, so higher also runs a little shorter — like speeding a tape.</p>
+  </section>
+
+  <section class="card generate-card">
+    <button class="btn primary big" id="generateBtn">Generate natural voice</button>
+    <button class="btn ghost big" id="deviceBtn">Preview with device voice</button>
+    <p class="hint" id="deviceNote">Device voice is instant but robotic — a fallback while the natural model downloads.</p>
+    <div class="progress" id="genProgress" hidden><div class="progress-bar" id="genProgressBar"></div></div>
+    <p class="model-status" id="genStatus" role="status"></p>
+    <button class="btn ghost" id="cancelGenBtn" hidden>Cancel generation</button>
+
+    <div class="player" id="player" hidden>
+      <canvas id="waveCanvas" width="720" height="120" aria-label="Generated audio waveform"></canvas>
+      <div class="player-row">
+        <button class="btn primary round" id="playBtn" aria-label="Play or pause"></button>
+        <span class="time" id="timeLabel">0:00 / 0:00</span>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="shareBtn">Share</button>
+        <a class="btn primary" id="downloadLink" download="velora.wav">Download WAV</a>
+      </div>
+      <p class="hint" id="playerMeta"></p>
+    </div>
+  </section>
+
+  <section class="card" id="historyCard">
+    <div class="card-head"><h2>History</h2><span class="hint">Saved on this device only</span></div>
+    <div id="historyList"><p class="hint">Nothing generated yet. Your takes will live here.</p></div>
+  </section>
+
+  <section class="card limits">
+    <h2>Honest limits</h2>
+    <ul>
+      <li>English voices are genuinely natural; Hausa and Pidgin are not in this free model yet.</li>
+      <li>First generation after download is slower while the model warms up on your phone.</li>
+      <li>Exports are WAV (lossless, bigger file). MP3 encoding is not built in.</li>
+      <li>No voice cloning — Velora will not imitate a real person.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <a href="https://iambangees.github.io/bangees-hub/">More projects by Bangees →</a>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="icons.js"></script>
+<script src="helpers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
