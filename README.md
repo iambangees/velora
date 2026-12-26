@@ -1,5 +1,7 @@
 # Velora — natural voice studio
 
+**Live: https://iambangees.github.io/velora/**
+
 Turn scripts into natural speech, entirely on your device. Velora runs the
 free, open **Kokoro-82M** voice model in the browser — no account, no
 per-character billing, and your script never leaves your device.
